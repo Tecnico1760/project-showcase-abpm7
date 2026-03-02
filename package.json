@@ -1,0 +1,23 @@
+{
+  "name": "vps-product-showcase",
+  "version": "1.0.0",
+  "description": "VPS - Vue Product Showcase: Catálogo de Alta Fidelidad",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "cypress open"
+  },
+  "dependencies": {
+    "axios": "^1.6.7",
+    "bootstrap": "^5.3.2",
+    "pinia": "^2.1.7",
+    "vue": "^3.4.15",
+    "vue-router": "^4.2.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.3",
+    "cypress": "^13.6.4",
+    "vite": "^5.0.12"
+  }
+}

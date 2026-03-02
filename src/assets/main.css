@@ -1,0 +1,186 @@
+/* =============================================
+   VPS — Vue Product Showcase | Estilos Globales
+   ============================================= */
+
+:root {
+  --vps-base: #D5EDA6;
+  --vps-base-dark: #C4E08A;
+  --vps-base-light: #E8F5C8;
+  --vps-base-pale: #F2FAE4;
+  --vps-accent: #8BC34A;
+  --vps-accent-deep: #558B2F;
+  --vps-error-bg: #EDE0A6;
+  --vps-error-border: #C9A84C;
+  --vps-ink: #1A1A14;
+  --vps-ink-soft: #3A3A2E;
+  --vps-ink-muted: #6B6B55;
+  --vps-cream: #FAFAF4;
+  --vps-gold: #B8960C;
+  --vps-gold-light: #D4AF37;
+  --vps-border: rgba(26,26,20,0.12);
+  --vps-shadow-fine: 0 1px 3px rgba(26,26,20,0.08), 0 4px 16px rgba(26,26,20,0.06);
+  --vps-shadow-card: 0 2px 8px rgba(26,26,20,0.08), 0 8px 32px rgba(26,26,20,0.08);
+  --vps-shadow-modal: 0 8px 40px rgba(26,26,20,0.14), 0 2px 8px rgba(26,26,20,0.1);
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Outfit', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--vps-base);
+  color: var(--vps-ink);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ─── Scrollbar personalizado ─── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--vps-base-light);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--vps-accent);
+  border-radius: 3px;
+}
+
+/* ─── Tipografía display ─── */
+.font-display {
+  font-family: var(--font-display);
+}
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* ─── Transiciones de página ─── */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+
+/* ─── Utilidades ─── */
+.vps-divider {
+  border: none;
+  border-top: 1px solid var(--vps-border);
+  margin: 1.5rem 0;
+}
+
+.badge-available {
+  background: rgba(139,195,74,0.15);
+  color: var(--vps-accent-deep);
+  border: 1px solid rgba(139,195,74,0.3);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-family: var(--font-mono);
+}
+
+.badge-unavailable {
+  background: rgba(180,100,60,0.1);
+  color: #8B3A0C;
+  border: 1px solid rgba(180,100,60,0.2);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-family: var(--font-mono);
+}
+
+/* ─── Botones VPS ─── */
+.btn-vps {
+  font-family: var(--font-body);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: var(--transition);
+  cursor: pointer;
+  border: 1px solid var(--vps-ink);
+  background: var(--vps-ink);
+  color: var(--vps-base-light);
+  padding: 0.55rem 1.4rem;
+}
+.btn-vps:hover {
+  background: var(--vps-ink-soft);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(26,26,20,0.2);
+}
+.btn-vps-outline {
+  background: transparent;
+  color: var(--vps-ink);
+  border: 1px solid var(--vps-ink);
+}
+.btn-vps-outline:hover {
+  background: var(--vps-ink);
+  color: var(--vps-base-light);
+}
+.btn-vps-gold {
+  background: var(--vps-gold);
+  border-color: var(--vps-gold);
+  color: white;
+}
+.btn-vps-gold:hover {
+  background: var(--vps-gold-light);
+  border-color: var(--vps-gold-light);
+}
+
+/* ─── Inputs ─── */
+.input-vps {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  background: rgba(255,255,255,0.7);
+  border: 1px solid var(--vps-border);
+  border-radius: 2px;
+  padding: 0.65rem 1rem;
+  width: 100%;
+  color: var(--vps-ink);
+  transition: var(--transition);
+  backdrop-filter: blur(4px);
+}
+.input-vps:focus {
+  outline: none;
+  border-color: var(--vps-accent);
+  background: rgba(255,255,255,0.9);
+  box-shadow: 0 0 0 3px rgba(139,195,74,0.15);
+}
+.input-vps::placeholder {
+  color: var(--vps-ink-muted);
+  font-weight: 300;
+}
+
+/* ─── Cards ─── */
+.card-vps {
+  background: var(--vps-cream);
+  border: 1px solid var(--vps-border);
+  border-radius: 4px;
+  box-shadow: var(--vps-shadow-card);
+  transition: var(--transition);
+  overflow: hidden;
+}
+.card-vps:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 24px rgba(26,26,20,0.12), 0 2px 8px rgba(26,26,20,0.08);
+}
